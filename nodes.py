@@ -19,7 +19,7 @@ _SHOW = re.compile(r"^(downloading|weights |done:|error:|failed:|kukkiri\.)")
 _NONE_FOUND = re.compile(r"^done:.*\(0 of [0-9]+ frames restored")
 _NONE_FOUND_HELP = ("No mosaics found, so the video is unchanged. If it has one, try sensitivity 'high', or run_on_full_frame "
                     "(kiyo-ltx only; redraws the whole picture, needs a high-VRAM GPU)")
-_DROP_ENV = ("PYTORCH_CUDA_ALLOC_CONF", "PYTHONPATH", "PYTHONHOME")
+_DROP_ENV = ("PYTORCH_CUDA_ALLOC_CONF", "PYTORCH_ALLOC_CONF", "PYTHONPATH", "PYTHONHOME")
 
 
 def _kukkiri_command(given: str) -> list[str]:
