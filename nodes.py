@@ -9,7 +9,7 @@ from pathlib import Path
 
 import folder_paths
 
-MODELS = ["kiyo-v4", "kiyo-ltx-v1"]
+MODELS = ["kiyo-v4", "kiyo-ltx-v1.1", "kiyo-ltx-v1"]
 VR = ["off", "side-by-side", "side-by-side, fisheye mosaic"]
 _PCT = re.compile(r"(detect|ltx|preparing|remaster|remux|download|mosaic):\s+([0-9.]+)%")
 _STAGES = {"download": "First run: downloading the models", "preparing": "Preparing", "detect": "Finding mosaics",
@@ -125,9 +125,9 @@ class KukkiriMosaicRestore:
         return {
             "required": {
                 "video": ("VIDEO", {"tooltip": "the video to restore (connect Load Video)"}),
-                "model": (MODELS, {"default": "kiyo-ltx-v1",
-                                   "tooltip": "kiyo-ltx-v1: best quality, needs an 8 GB GPU and a 15 GB download on first "
-                                              "use; kiyo-v4: fast, any supported GPU"}),
+                "model": (MODELS, {"default": "kiyo-ltx-v1.1",
+                                   "tooltip": "kiyo-ltx-v1.1: best quality, needs an 8 GB GPU and about a 17 GB download on "
+                                              "first use; kiyo-ltx-v1: the previous one; kiyo-v4: fast, any supported GPU"}),
                 "sensitivity": (["normal", "high", "low"], {"default": "normal",
                                                             "tooltip": "high also finds faint or small mosaics"}),
                 "vr": (VR, {"default": "off", "tooltip": "side-by-side 180° VR video"}),
@@ -159,8 +159,8 @@ class KukkiriMosaicRestore:
         if keep_fps:
             cmd.append("--keep-fps")
         if run_on_full_frame:
-            if model != "kiyo-ltx-v1" or vr != "off":
-                raise RuntimeError("run_on_full_frame needs the model kiyo-ltx-v1, with vr off")
+            if not model.startswith("kiyo-ltx") or vr != "off":
+                raise RuntimeError("run_on_full_frame needs a kiyo-ltx model, with vr off")
             cmd.append("--full-frame")
         if vr != "off":
             cmd += ["--vr", "sbs"] + (["--vr-lens", "fisheye"] if "fisheye" in vr else [])
