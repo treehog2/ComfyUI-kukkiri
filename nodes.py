@@ -9,7 +9,7 @@ from pathlib import Path
 
 import folder_paths
 
-MODELS = ["kiyo-v4", "kiyo-ltx-v1.1", "kiyo-ltx-v1"]
+MODELS = ["kiyo-v4", "kiyo-ltx-v1.2", "kiyo-ltx-v1.1", "kiyo-ltx-v1"]
 VR = ["off", "side-by-side", "side-by-side, fisheye mosaic"]
 _PCT = re.compile(r"(detect|ltx|preparing|remaster|remux|download|mosaic):\s+([0-9.]+)%")
 _STAGES = {"download": "First run: downloading the models", "preparing": "Preparing", "detect": "Finding mosaics",
@@ -125,9 +125,10 @@ class KukkiriMosaicRestore:
         return {
             "required": {
                 "video": ("VIDEO", {"tooltip": "the video to restore (connect Load Video)"}),
-                "model": (MODELS, {"default": "kiyo-ltx-v1.1",
-                                   "tooltip": "kiyo-ltx-v1.1: best quality, needs an 8 GB GPU and about a 17 GB download on "
-                                              "first use; kiyo-ltx-v1: the previous one; kiyo-v4: fast, any supported GPU"}),
+                "model": (MODELS, {"default": "kiyo-ltx-v1.2",
+                                   "tooltip": "kiyo-ltx-v1.2: best quality, needs an 8 GB GPU and about a 17 GB download on "
+                                              "first use; kiyo-ltx-v1.1, kiyo-ltx-v1: the earlier ones; kiyo-v4: fast, any "
+                                              "supported GPU"}),
                 "sensitivity": (["normal", "high", "low"], {"default": "normal",
                                                             "tooltip": "high also finds faint or small mosaics"}),
                 "vr": (VR, {"default": "off", "tooltip": "side-by-side 180° VR video"}),
